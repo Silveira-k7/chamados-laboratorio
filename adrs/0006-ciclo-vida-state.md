@@ -19,8 +19,20 @@ Manter verificações `if/elif` sobre strings de status no serviço de aplicaç�
 ## Consequências
 
 - **Positiva** · Cada estado concentra apenas suas transições válidas e impede mudanças inconsistentes no domínio.
-- **Negativa** · Aumenta o número de classes no módulo de domínio e exige reconstituir o objeto de estado ao ler o registro do banco.
+- **Negativa** · Aumenta o número de classes no módulo de domínio e exige manter o mapa entre o status persistido e a implementação que executa a transição.
 
 ## Implementação
 
-Implementado em `chamados/domain.py` (branch `feat/triagem-de-chamados`) e documentado em [diagrams/classes-state.md](../diagrams/classes-state.md).
+Implementado no [PR #1](https://github.com/Silveira-k7/chamados-laboratorio/pull/1). O banco reconstrói o chamado com seu status. Ao avançar o chamado, o domínio seleciona a implementação correspondente no mapa `STATES`.
+
+```python
+    def advance(self, action: Action, note: str) -> "Ticket":
+        next_status = STATES[self.status].transition(action, note.strip())
+        return replace(self, status=next_status, version=self.version + 1)
+```
+
+[Ver delegação da transição no domínio](https://github.com/Silveira-k7/chamados-laboratorio/blob/dde43c9ca02c4584e898e59234092ab0829e34d2/chamados/domain.py#L41-L43).
+
+[Ver estados concretos e mapa de seleção](https://github.com/Silveira-k7/chamados-laboratorio/blob/dde43c9ca02c4584e898e59234092ab0829e34d2/chamados/domain.py#L50-L79).
+
+[Diagrama de classes do padrão State](../diagrams/classes-state.md).
