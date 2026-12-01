@@ -28,27 +28,32 @@ class QueueReader(Protocol):
     def pending(self) -> Sequence[Ticket]: ...
 
 
-class RegularDeadline:
+class TableDeadline:
+    """Prazo definido por uma tabela gravidade -> duração; cada política só fornece a tabela."""
+
+    name: ClassVar[str]
+    durations: ClassVar[dict[Severity, timedelta]]
+
+    def deadline(self, severity: Severity, opened_at: datetime) -> datetime:
+        return opened_at + self.durations[severity]
+
+
+class RegularDeadline(TableDeadline):
     name: ClassVar[str] = "regular"
-    hours: ClassVar[dict[Severity, int]] = {
-        Severity.HIGH: 4,
-        Severity.MEDIUM: 12,
-        Severity.LOW: 24,
+    durations: ClassVar[dict[Severity, timedelta]] = {
+        Severity.HIGH: timedelta(hours=4),
+        Severity.MEDIUM: timedelta(hours=12),
+        Severity.LOW: timedelta(hours=24),
     }
 
-    def deadline(self, severity: Severity, opened_at: datetime) -> datetime:
-        return opened_at + timedelta(hours=self.hours[severity])
 
-
-class ExamDeadline:
+class ExamDeadline(TableDeadline):
     name: ClassVar[str] = "prova"
-
-    def deadline(self, severity: Severity, opened_at: datetime) -> datetime:
-        if severity is Severity.HIGH:
-            return opened_at + timedelta(minutes=30)
-        if severity is Severity.MEDIUM:
-            return opened_at + timedelta(hours=3)
-        return opened_at + timedelta(hours=24)
+    durations: ClassVar[dict[Severity, timedelta]] = {
+        Severity.HIGH: timedelta(minutes=30),
+        Severity.MEDIUM: timedelta(hours=3),
+        Severity.LOW: timedelta(hours=24),
+    }
 
 
 class TicketService:
