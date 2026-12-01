@@ -2,7 +2,7 @@
 
 ## Status
 
-Proposto
+Substituído pelo [ADR 0007](0007-tabela-de-prazos.md)
 
 ## Contexto
 
