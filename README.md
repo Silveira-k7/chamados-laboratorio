@@ -8,6 +8,8 @@ Sistema para registrar incidentes de TI, priorizar a fila pelo prazo de soluçã
 - [@GabrielFreire05](https://github.com/GabrielFreire05)
 - [@CaueFeliciano](https://github.com/CaueFeliciano)
 - [@NicolasDM22](https://github.com/NicolasDM22)
+- [@VitorHugoCC](https://github.com/VitorHugoCC)
+- [@OctavioNascimento23](https://github.com/OctavioNascimento23)
 
 ## Instalação e execução
 
@@ -61,7 +63,7 @@ python -m unittest discover -s tests -v
 | 8 | [Padrão transversal](docs/7-transversal.md) |
 | 9 | [Conclusão e referências](docs/8-conclusao.md) |
 
-[Diagramas Mermaid](diagrams/) · [Modelo de pull request](.github/pull_request_template.md) · [GitHub Actions](https://github.com/Silveira-k7/chamados-laboratorio/actions)
+[Diagramas Mermaid](diagrams/) · [Guia de contribuição](CONTRIBUTING.md) · [Estratégia de merge](docs/fluxo-merge.md) · [Modelo de pull request](.github/pull_request_template.md) · [GitHub Actions](https://github.com/Silveira-k7/chamados-laboratorio/actions)
 
 ## Colaboração
 
