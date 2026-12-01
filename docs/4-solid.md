@@ -25,6 +25,19 @@ class DeadlinePolicy(Protocol):
 
 [Ver código em `chamados/domain.py`](https://github.com/Silveira-k7/chamados-laboratorio/blob/cbc225cc7836fbd98740b3a7da5c3ec48d43230f/chamados/domain.py#L90-L93).
 
+Depois do [PR #7](https://github.com/Silveira-k7/chamados-laboratorio/pull/7), uma política nova também não altera código existente. Basta uma subclasse de `TableDeadline` com sua tabela, sem repetir a conta de prazo.
+
+```python
+class TableDeadline:
+    name: ClassVar[str]
+    durations: ClassVar[dict[Severity, timedelta]]
+
+    def deadline(self, severity: Severity, opened_at: datetime) -> datetime:
+        return opened_at + self.durations[severity]
+```
+
+[Ver código em `chamados/application.py`](https://github.com/Silveira-k7/chamados-laboratorio/blob/a075f982a7eabad6140b68eafddc52c6478a1edf/chamados/application.py#L32-L39).
+
 ## L · Substituição de Liskov
 
 As duas políticas aceitam toda gravidade declarada e devolvem prazo posterior ao instante de abertura. Um chamado pode ser criado com qualquer uma pelo mesmo serviço. O teste exercita ambas pela mesma operação.

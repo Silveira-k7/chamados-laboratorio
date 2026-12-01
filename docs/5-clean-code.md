@@ -86,6 +86,11 @@ ruff format --check .
 python -m unittest discover -s tests -v
 ```
 
-Quatro testes de fluxo cobrem a ordem da triagem, o ciclo de atendimento, uma transição inválida e a rejeição de atualização com versão antiga. Um quinto teste [confere os imports entre as camadas](https://github.com/Silveira-k7/chamados-laboratorio/blob/dde43c9ca02c4584e898e59234092ab0829e34d2/tests/test_architecture.py#L35-L44). Acompanhe o resultado do [workflow de qualidade](https://github.com/Silveira-k7/chamados-laboratorio/actions/workflows/qualidade.yml) no PR e nos pushes ao `main`.
+Nove testes automatizados rodam no CI. Quatro de fluxo cobrem a ordem da triagem, o ciclo de atendimento, uma transição inválida e a rejeição de atualização com versão antiga. Dois de [atomicidade](https://github.com/Silveira-k7/chamados-laboratorio/blob/8d16253a8f16ad8e2ce720f220061ac080da9f08/tests/test_storage.py) provocam falha na gravação do histórico e conferem o rollback com uma segunda conexão ([PR #4](https://github.com/Silveira-k7/chamados-laboratorio/pull/4)). Um [confere os imports entre as camadas](https://github.com/Silveira-k7/chamados-laboratorio/blob/dde43c9ca02c4584e898e59234092ab0829e34d2/tests/test_architecture.py#L35-L44). Dois, em [`tests/test_deadlines.py`](https://github.com/Silveira-k7/chamados-laboratorio/blob/a075f982a7eabad6140b68eafddc52c6478a1edf/tests/test_deadlines.py#L24-L35), verificam que toda política responde a toda gravidade com prazo posterior à abertura ([PR #7](https://github.com/Silveira-k7/chamados-laboratorio/pull/7)). Acompanhe o resultado do [workflow de qualidade](https://github.com/Silveira-k7/chamados-laboratorio/actions/workflows/qualidade.yml) no PR e nos pushes ao `main`.
 
-[Catálogo de code smells e técnicas de refatoração](https://refactoring.guru/pt-br/refactoring). A extração de `_append` é um exemplo de como evitar Código Duplicado neste fluxo.
+## Code smells removidos
+
+- **Código Duplicado** · a extração de `_append` deixou um único ponto de escrita do histórico ([catálogo](https://refactoring.guru/pt-br/smells/duplicate-code)).
+- **Switch Statements** · o [PR #7](https://github.com/Silveira-k7/chamados-laboratorio/pull/7) trocou os `if` encadeados de `ExamDeadline` por uma tabela de durações em `TableDeadline` ([catálogo](https://refactoring.guru/pt-br/smells/switch-statements); técnica [Extrair Superclasse](https://refactoring.guru/pt-br/extract-superclass)). Decisão no [ADR 0007](../adrs/0007-tabela-de-prazos.md).
+
+[Catálogo de code smells e técnicas de refatoração](https://refactoring.guru/pt-br/refactoring).

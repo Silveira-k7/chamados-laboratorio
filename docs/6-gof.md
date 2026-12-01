@@ -12,7 +12,21 @@ self.writer.insert(ticket, HistoryEntry(ticket.id, ticket.status, opened_at, "Ab
 
 [Ver código em `chamados/application.py`](https://github.com/Silveira-k7/chamados-laboratorio/blob/cbc225cc7836fbd98740b3a7da5c3ec48d43230f/chamados/application.py#L73-L75).
 
-**Benefício.** Cada política mantém suas regras e pode ser escolhida por chamado. **Custo.** O operador precisa indicar a política quando há prova e o ponto de entrada registra as implementações disponíveis.
+**Antes e depois.** O [PR #7](https://github.com/Silveira-k7/chamados-laboratorio/pull/7) removeu os `if` encadeados de `ExamDeadline` e fez as duas políticas declararem só uma tabela de durações ([ADR 0007](../adrs/0007-tabela-de-prazos.md), que substitui o [ADR 0005](../adrs/0005-politicas.md)).
+
+```python
+class ExamDeadline(TableDeadline):
+    name: ClassVar[str] = "prova"
+    durations: ClassVar[dict[Severity, timedelta]] = {
+        Severity.HIGH: timedelta(minutes=30),
+        Severity.MEDIUM: timedelta(hours=3),
+        Severity.LOW: timedelta(hours=24),
+    }
+```
+
+[Ver código em `chamados/application.py`](https://github.com/Silveira-k7/chamados-laboratorio/blob/a075f982a7eabad6140b68eafddc52c6478a1edf/chamados/application.py#L51-L57).
+
+**Benefício.** Cada política mantém suas regras, pode ser escolhida por chamado e uma nova política é só uma tabela. **Custo.** O operador precisa indicar a política quando há prova, o ponto de entrada registra as implementações disponíveis e a base `TableDeadline` acrescenta um nível de herança.
 
 [Diagrama de classes · Strategy](../diagrams/classes-strategy.md) · [Refactoring Guru](https://refactoring.guru/pt-br/design-patterns/strategy)
 
